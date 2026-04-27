@@ -1,0 +1,397 @@
+ <!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DAVIS HIJAB – Koleksi Viscose Eksklusif</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        /* ─── CSS Variables (New Palette) ─── */
+        :root {
+            --sage:     #94A684;
+            --moss:     #606C5D;
+            --rose:     #D4ADAD;
+            --sand:     #E8E2E2;
+            --blush:    #FFF4F4;
+            --charcoal: #2C3333;
+            --gold:     #C5A358;
+            --white:    #FFFFFF;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: var(--white);
+            color: var(--charcoal);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* ─── NAVBAR ─── */
+        nav {
+            position: fixed;
+            top: 0; left: 0; right: 0;
+            z-index: 1000;
+            background: rgba(255,255,255,0.9);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--sand);
+            padding: 0 5%;
+            height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            font-family: 'Cormorant+Garamond', serif;
+            font-size: 1.6rem;
+            font-weight: 600;
+            color: var(--moss);
+            text-decoration: none;
+            letter-spacing: 0.1em;
+        }
+        .logo span { color: var(--rose); }
+
+        .nav-links { display: flex; list-style: none; gap: 2.5rem; }
+        .nav-links a {
+            text-decoration: none;
+            font-size: 0.75rem;
+            font-weight: 500;
+            color: var(--charcoal);
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            transition: 0.3s;
+        }
+        .nav-links a:hover { color: var(--rose); }
+
+        .nav-right { display: flex; align-items: center; gap: 1.5rem; }
+
+        .cart-btn { position: relative; cursor: pointer; background: none; border: none; }
+        .cart-btn svg { width: 24px; stroke: var(--moss); }
+        .cart-badge {
+            position: absolute; top: -8px; right: -8px;
+            background: var(--rose); color: white;
+            font-size: 0.6rem; border-radius: 50%;
+            width: 18px; height: 18px;
+            display: flex; align-items: center; justify-content: center;
+        }
+
+        /* ─── HERO SECTION ─── */
+        #home {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            background: var(--blush);
+            padding: 100px 5% 60px;
+            position: relative;
+        }
+
+        .hero-content {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 4rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            z-index: 2;
+        }
+
+        .hero-title {
+            font-family: 'Cormorant+Garamond', serif;
+            font-size: clamp(3rem, 6vw, 5rem);
+            line-height: 1;
+            margin-bottom: 2rem;
+            color: var(--moss);
+        }
+        .hero-title span { font-style: italic; color: var(--rose); }
+
+        .hero-desc {
+            font-size: 1rem;
+            color: var(--moss);
+            max-width: 500px;
+            margin-bottom: 3rem;
+            font-weight: 300;
+        }
+
+        .btn-primary {
+            background: var(--moss);
+            color: white;
+            padding: 1.2rem 2.5rem;
+            text-decoration: none;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            letter-spacing: 0.2em;
+            transition: 0.3s;
+            border: none;
+        }
+        .btn-primary:hover { background: var(--charcoal); letter-spacing: 0.25em; }
+
+        .hero-image-wrap { position: relative; }
+        .hero-image-wrap img {
+            width: 100%;
+            height: 600px;
+            object-fit: cover;
+            border-radius: 150px 150px 0 0;
+        }
+
+        /* ─── PRODUCTS ─── */
+        #products { padding: 100px 5%; }
+        .section-title {
+            font-family: 'Cormorant+Garamond', serif;
+            font-size: 3rem;
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 2.5rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .product-card {
+            text-align: center;
+            transition: 0.4s;
+        }
+        .product-img-container {
+            position: relative;
+            margin-bottom: 1.5rem;
+            overflow: hidden;
+        }
+        .product-img-container img {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+            transition: 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .product-card:hover img { transform: scale(1.05); }
+
+        .product-name {
+            font-family: 'Cormorant+Garamond', serif;
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+        .product-price {
+            color: var(--rose);
+            font-weight: 600;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .add-btn {
+            background: none;
+            border: 1px solid var(--moss);
+            padding: 0.6rem 1.5rem;
+            cursor: pointer;
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            transition: 0.3s;
+        }
+        .add-btn:hover { background: var(--moss); color: white; }
+
+        /* ─── FEATURES ─── */
+        .features {
+            background: var(--moss);
+            color: white;
+            padding: 80px 5%;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            text-align: center;
+            gap: 2rem;
+        }
+        .feature-item h3 { font-family: 'Cormorant+Garamond', serif; font-size: 1.8rem; margin-bottom: 1rem; }
+        .feature-item p { font-size: 0.9rem; opacity: 0.8; font-weight: 300; }
+
+        /* ─── CONTACT ─── */
+        #contact { padding: 100px 5%; background: var(--blush); }
+        .contact-container {
+            max-width: 600px;
+            margin: 0 auto;
+            text-align: center;
+        }
+        .contact-form {
+            display: grid;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+        .contact-form input, .contact-form textarea {
+            padding: 1rem;
+            border: 1px solid var(--rose);
+            background: white;
+            font-family: inherit;
+        }
+
+        footer {
+            padding: 60px 5%;
+            text-align: center;
+            background: var(--white);
+            border-top: 1px solid var(--sand);
+        }
+
+        /* ─── MODALS ─── */
+        .modal {
+            display: none; position: fixed; inset: 0;
+            background: rgba(0,0,0,0.5); z-index: 2000;
+            align-items: center; justify-content: center;
+        }
+        .modal.active { display: flex; }
+        .modal-box {
+            background: white; padding: 3rem; width: 90%; max-width: 500px;
+            position: relative; text-align: center;
+        }
+
+        /* ─── RESPONSIVE ─── */
+        @media (max-width: 768px) {
+            .hero-content { grid-template-columns: 1fr; text-align: center; }
+            .hero-image-wrap { order: -1; }
+            .features { grid-template-columns: 1fr; }
+            .nav-links { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+<nav>
+    <a href="#" class="logo">DAVIS <span>HIJAB</span></a>
+    <ul class="nav-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#products">Koleksi</a></li>
+        <li><a href="#about">Filosofi</a></li>
+        <li><a href="#contact">Kontak</a></li>
+    </ul>
+    <div class="nav-right">
+        <button class="cart-btn" id="cart-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 10.5V6a3.75 3.75 0 10-7.5 0v4.5m11.356-1.993l1.263 12c.07.665-.45 1.243-1.119 1.243H4.25a1.125 1.125 0 01-1.12-1.243l1.264-12A1.125 1.125 0 015.513 7.5h12.974c.576 0 1.059.435 1.119 1.007z" />
+            </svg>
+            <span class="cart-badge" id="cart-badge">0</span>
+        </button>
+    </div>
+</nav>
+
+<section id="home">
+    <div class="hero-content">
+        <div class="hero-text">
+            <h1 class="hero-title">Sentuhan <span>Alami</span> Dalam Setiap Helai Kain.</h1>
+            <p class="hero-desc">Koleksi kerudung Viscose premiumyang dirancang untuk kenyamanan maksimal, dengan tekstur serat alami yang halus, ringan, dan breathable.</p>
+            <a href="#products" class="btn-primary">Jelajahi Koleksi</a>
+        </div>
+        <div class="hero-image-wrap">
+            <img src="c:\Users\denis\Downloads\DAVIS HIJAB.img.png" alt="Hijab Viscose">
+        </div>
+    </div>
+</section>
+
+<div class="features">
+    <div class="feature-item">
+        <h3>Breathable</h3>
+        <p>Sirkulasi udara maksimal, tetap sejuk sepanjang hari di cuaca tropis.</p>
+    </div>
+    <div class="feature-item">
+        <h3>Soft Texture</h3>
+        <p>Serat viscose alami yang sangat lembut di kulit dan mudah dibentuk.</p>
+    </div>
+    <div class="feature-item">
+        <h3>Eco-Friendly</h3>
+        <p>Terbuat dari serat selulosa tumbuhan yang ramah lingkungan.</p>
+    </div>
+</div>
+
+
+<section id="products">
+    <h2 class="section-title">Best Sellers</h2>
+    <div class="products-grid">
+        <div class="product-card">
+            <div class="product-img-container">
+                <img src="c:\Users\denis\Downloads\DAVIS HIJAB.img.png" alt="Pashmina Viscose">
+            </div>
+            <h3 class="product-name">Viscose</h3>
+            <span class="product-price">Rp 65.000</span>
+            <button onclick="addToCart('Pashmina Viscose', 65000)">+ Keranjang</button>
+        </div>
+
+        <div class="product-card">
+            <div class="product-img-container">
+                <img src="c:\Users\denis\Downloads\DAVIS BERGO.png" alt="Bergo">
+            </div>
+            <h3 class="product-name">Bergo</h3>
+            <span class="product-price">Rp 35.000</span>
+            <button onclick="addToCart('Bergo', 35.000)">+ Keranjang</button>
+        </div>
+
+        <div class="product-card">
+            <div class="product-img-container">
+                <img src="c:\Users\denis\Downloads\DAVIS SEGIEMPAT.png" alt="Segi Empat">
+            </div>
+            <h3 class="product-name">Segi Empat</h3>
+            <span class="product-price">Rp 50.000</span>
+           <button onclick="addToCart('Segi Empat', 50.000)">+ Keranjang</button> 
+        
+        <div class="product-card">
+            <div class="product-img-container">
+             <p style="text-align"  lesf;">teks rata kiri"</p><img src="c:\Users\denis\Downloads\DAVIS CERUTY.png" alt="Ceruty">
+            </div>
+            <h3 class="product-name">Ceruty</h3>
+            <span class="product-price">Rp 60.000</span>
+          <button onclick="addToCart('Ceruty', 60000)">+ Keranjang</button>  
+        </div>
+    </div>
+</section>
+
+<section id="contact">
+    <div class="contact-container">
+        <h2 class="section-title">Hubungi Customer Service</h2>
+        <p>Konsultasikan warna dan bahan yang cocok untuk aktivitas Anda.</p>
+        <form class="contact-form">
+            <input type="text" placeholder="Nama Anda" required>
+            <input type="email" placeholder="Email/WhatsApp" required>
+            <textarea rows="4" placeholder="Pesan Anda..."></textarea>
+            <button type="submit" class="btn-primary">Kirim Pesan</button>
+        </form>
+    </div>
+</section>
+
+<footer>
+    <a href="#" class="logo">DAVIS <span>HIJAB</span></a>
+    <p style="margin-top: 1rem; font-size: 0.7rem; letter-spacing: 0.1em; opacity: 0.6;">&copy; 2026 DAVIS HIJAB VISCOSE COLLECTION.</p>
+</footer>
+
+<div class="modal" id="msg-modal">
+    <div class="modal-box">
+        <h3 id="modal-title" style="font-family:'Cormorant+Garamond',serif; font-size:2rem; margin-bottom:1rem;"></h3>
+        <p id="modal-text" style="margin-bottom:2rem;"></p>
+        <button class="btn-primary" onclick="closeModal()">Tutup</button>
+    </div>
+</div>
+
+<script>
+    let cartCount = 0;
+
+    function addToCart(name, price) {
+        cartCount++;
+        document.getElementById('cart-badge').innerText = cartCount;
+        showModal('Berhasil!', `${name} telah ditambahkan ke keranjang belanja Anda.`);
+    } 
+
+    function showModal(title, text) {
+        document.getElementById('modal-title').innerText = title;
+        document.getElementById('modal-text').innerText = text;
+        document.getElementById('msg-modal').classList.add('active');
+    }
+
+    function closeModal() {
+        document.getElementById('msg-modal').classList.remove('active');
+    }
+
+    // Scroll effect for navbar
+    window.addEventListener('scroll', () => {
+        const nav = document.querySelector('nav');
+        if(window.scrollY > 50) nav.style.padding = '0 5%';
+    });
+</script>
+
+</body>
+</html>
